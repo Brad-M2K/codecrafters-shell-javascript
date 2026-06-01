@@ -9,9 +9,10 @@ const rl = readline.createInterface( {
 rl.prompt();
 
 rl.on( "line", ( input ) => {
-  console.log( `${input}: command not found` );
   if ( input === "exit" ) {
     process.exit();
+  } else {
+    console.log( `${input}: command not found` );
   }
   rl.prompt();
 } );
