@@ -8,9 +8,18 @@ const rl = readline.createInterface( {
 
 rl.prompt();
 
+function destructureInput( input ) {
+  const [ command, ...rest ] = input.split( " " );
+  return [ command, ...rest ];
+}
+
 rl.on( "line", ( input ) => {
-  if ( input === "exit" ) {
+  const [ command, ...rest ] = destructureInput( input );
+
+  if ( command === "exit" ) {
     process.exit();
+  } else if ( command === "echo" ) {
+    console.log( rest.join( " " ) );
   } else {
     console.log( `${input}: command not found` );
   }
