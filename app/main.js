@@ -1,5 +1,5 @@
 const readline = require( "readline" );
-// NOTE: a class for shell entity with some methods attached woudl work nicely starting refactor fo rlong term gains
+const fs = require( "fs" );
 
 const rl = readline.createInterface( {
   input: process.stdin,
@@ -11,8 +11,8 @@ class Shell {
   constructor( rl ) {
     this.rl = rl;
     this.builtins = new Map( [
-      [ "echo", this.echo.bind( this ) ],
       [ "exit", this.exit.bind( this ) ],
+      [ "echo", this.echo.bind( this ) ],
       [ "type", this.type.bind( this ) ],
     ] );
   }
@@ -47,11 +47,28 @@ class Shell {
   type( args ) {
     const targetCommand = args[ 0 ];
     const validCommand = this.builtins.has( targetCommand );
+
+    const pathValue = process.env.PATH;
+    const directories = pathValue.split( ":" );
+
     if ( validCommand ) {
       console.log( `${targetCommand} is a shell builtin` );
-    } else {
-      console.log( `${targetCommand}: not found` );
+      return;
     }
+
+    for ( const directory of directories ) {
+      const fullPath = `${directory}/${targetCommand}`;
+      if ( fs.existsSync( fullPath ) ) {
+        try {
+          fs.accessSync( fullPath, fs.constants.X_OK );
+
+          console.log( `${targetCommand} is ${fullPath}` );
+          return;
+        } catch {}
+      }
+    }
+
+    console.log( `${targetCommand}: not found` );
   }
 }
 const shell = new Shell( rl );
