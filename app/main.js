@@ -11,4 +11,7 @@ const shell = new Shell( rl );
 
 rl.prompt();
 
-rl.on( "line", ( input ) => shell.handleInput( input ) );
+rl.on( "line", ( input ) => {
+  shell.handleInput( input );
+  rl.prompt();
+} );

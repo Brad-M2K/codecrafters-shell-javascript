@@ -3,7 +3,6 @@ const { parseInput, findExecutable } = require( "./utils" );
 
 class Shell {
   constructor( rl ) {
-    this.rl = rl;
     this.builtins = new Map( [
       [ "exit", this.exit.bind( this ) ],
       [ "echo", this.echo.bind( this ) ],
@@ -27,9 +26,7 @@ class Shell {
       return;
     }
 
-    this.executeProgram( executablePath, args );
-
-    this.rl.prompt();
+    this.executeProgram( command, args );
   }
 
   commandNotFound( command ) {
@@ -62,9 +59,9 @@ class Shell {
     }
   }
 
-  executeProgram( executablePath, args ) {
+  executeProgram( command, args ) {
     try {
-      const stdout = child_process.execFileSync( executablePath, args, {
+      const stdout = child_process.execFileSync( command, args, {
         stdio: "pipe",
         encoding: "utf8",
       } );
