@@ -7,6 +7,7 @@ class Shell {
       [ "exit", this.exit.bind( this ) ],
       [ "echo", this.echo.bind( this ) ],
       [ "type", this.type.bind( this ) ],
+      [ "pwd", this.pwd.bind( this ) ],
     ] );
   }
 
@@ -59,6 +60,11 @@ class Shell {
     }
   }
 
+  pwd() {
+    const cwd = process.cwd();
+    console.log( cwd );
+  }
+
   executeProgram( command, args ) {
     try {
       const stdout = child_process.execFileSync( command, args, {
@@ -67,7 +73,7 @@ class Shell {
       } );
       process.stdout.write( stdout );
     } catch ( err ) {
-      process.stderr.write( err.stderr ?? err.message );
+      console.log( err.stderr ?? err.message );
     }
   }
 }
