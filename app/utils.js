@@ -1,4 +1,5 @@
 const fs = require( "fs" );
+const rl = require( "readline" );
 
 function parseInput( input ) {
   const [ command, ...rest ] = input.trim().split( /\s+/ );
@@ -24,4 +25,16 @@ function findExecutable( targetCommand ) {
   return null;
 }
 
-module.exports = { parseInput, findExecutable };
+function updatePrompt( rl ) {
+  const user = process.env.USER;
+  const cwd = process.cwd().split( "/" ).pop();
+  const green = "\x1b[32m";
+  const blue = "\x1b[34m";
+  const reset = "\x1b[0m";
+
+  if ( user ) {
+    rl.setPrompt( `${green}${user} ${blue}~/${cwd}${reset} $ ` );
+  }
+}
+
+module.exports = { parseInput, findExecutable, updatePrompt };

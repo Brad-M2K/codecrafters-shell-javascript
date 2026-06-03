@@ -1,11 +1,6 @@
 const readline = require( "readline" );
 const Shell = require( "./Shell" );
-
-const user = process.env.USER;
-const cwd = process.cwd().split( "/" ).pop();
-const green = "\x1b[32m";
-const blue = "\x1b[34m";
-const reset = "\x1b[0m";
+const { updatePrompt } = require( "./utils" );
 
 const rl = readline.createInterface( {
   input: process.stdin,
@@ -15,13 +10,11 @@ const rl = readline.createInterface( {
 
 const shell = new Shell();
 
-if ( user ) {
-  rl.setPrompt( `${green}${user} ${blue}~/${cwd}${reset} $ ` );
-}
-
+updatePrompt( rl );
 rl.prompt();
 
 rl.on( "line", ( input ) => {
   shell.handleInput( input );
+  updatePrompt( rl );
   rl.prompt();
 } );
