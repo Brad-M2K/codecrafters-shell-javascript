@@ -7,7 +7,7 @@ const rl = readline.createInterface( {
   prompt: "$ ",
 } );
 
-const shell = new Shell( rl );
+const shell = new Shell();
 
 rl.prompt();
 

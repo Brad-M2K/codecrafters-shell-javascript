@@ -2,7 +2,7 @@ const child_process = require( "child_process" );
 const { parseInput, findExecutable } = require( "./utils" );
 
 class Shell {
-  constructor( rl ) {
+  constructor() {
     this.builtins = new Map( [
       [ "exit", this.exit.bind( this ) ],
       [ "echo", this.echo.bind( this ) ],
