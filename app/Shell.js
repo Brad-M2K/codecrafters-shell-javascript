@@ -1,6 +1,6 @@
 const child_process = require( "child_process" );
 const fs = require( "fs" );
-const { parseInput, findExecutable, updatePrompt } = require( "./utils" );
+const { parseInput, findExecutable } = require( "./utils" );
 
 class Shell {
   constructor() {
@@ -80,12 +80,13 @@ class Shell {
   }
 
   cd( args ) {
-    const path = args[ 0 ];
-    const pathExists = fs.existsSync( path );
+    const requestedPath = args[ 0 ] === "~" ? process.env.HOME : args[ 0 ];
 
-    if ( pathExists ) {
-      process.chdir( path );
-    } else console.log( `cd: ${path}: No such file or directory` );
+    try {
+      process.chdir( requestedPath );
+    } catch {
+      console.log( `cd: ${args[0]}: No such file or directory` );
+    }
   }
 }
 
