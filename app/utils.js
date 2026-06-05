@@ -1,9 +1,32 @@
 const fs = require( "fs" );
-const rl = require( "readline" );
 
 function parseInput( input ) {
-  const [ command, ...rest ] = input.trim().split( /\s+/ );
-  return [ command, ...rest ];
+  let currWord = "";
+  let isSingleQuotes = false;
+  const result = [];
+
+  for ( const char of input ) {
+    if ( char === "'" ) {
+      isSingleQuotes = !isSingleQuotes;
+      continue;
+    }
+
+    if ( char === " " && !isSingleQuotes ) {
+      if ( currWord ) {
+        result.push( currWord );
+      }
+      currWord = "";
+      continue;
+    }
+
+    currWord += char;
+  }
+
+  if ( currWord ) {
+    result.push( currWord );
+  }
+
+  return result;
 }
 
 function findExecutable( targetCommand ) {
