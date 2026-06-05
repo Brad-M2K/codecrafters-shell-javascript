@@ -2,16 +2,22 @@ const fs = require( "fs" );
 
 function parseInput( input ) {
   let currWord = "";
-  let isSingleQuotes = false;
+  let inSingleQuotes = false;
+  let inDoubleQuotes = false;
   const result = [];
 
   for ( const char of input ) {
-    if ( char === "'" ) {
-      isSingleQuotes = !isSingleQuotes;
+    if ( char === "'" && !inDoubleQuotes ) {
+      inSingleQuotes = !inSingleQuotes;
       continue;
     }
 
-    if ( char === " " && !isSingleQuotes ) {
+    if ( char === '"' ) {
+      inDoubleQuotes = !inDoubleQuotes;
+      continue;
+    }
+
+    if ( char === " " && !inSingleQuotes && !inDoubleQuotes ) {
       if ( currWord ) {
         result.push( currWord );
       }
