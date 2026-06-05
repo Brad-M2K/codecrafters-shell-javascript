@@ -2,22 +2,46 @@ const fs = require( "fs" );
 
 function parseInput( input ) {
   let currWord = "";
+
   let inSingleQuotes = false;
   let inDoubleQuotes = false;
+
+  let escapedChar = false;
+  let prevChar;
+
   const result = [];
 
   for ( const char of input ) {
-    if ( char === "'" && !inDoubleQuotes ) {
+    const isSingleQuote = char === "'";
+    const isDoubleQuote = char === '"';
+    const notInQuotes = !inSingleQuotes && !inDoubleQuotes;
+    const isSpace = char === " ";
+    const isBackslash = char === "\\";
+
+    if ( notInQuotes ) {
+      if ( escapedChar ) {
+        currWord += char;
+        prevChar = char;
+        escapedChar = !escapedChar;
+        continue;
+      }
+      if ( isBackslash ) {
+        escapedChar = !escapedChar;
+        continue;
+      }
+    }
+
+    if ( isSingleQuote && !inDoubleQuotes ) {
       inSingleQuotes = !inSingleQuotes;
       continue;
     }
 
-    if ( char === '"' ) {
+    if ( isDoubleQuote && !inSingleQuotes ) {
       inDoubleQuotes = !inDoubleQuotes;
       continue;
     }
 
-    if ( char === " " && !inSingleQuotes && !inDoubleQuotes ) {
+    if ( isSpace && !inSingleQuotes && !inDoubleQuotes ) {
       if ( currWord ) {
         result.push( currWord );
       }
@@ -26,6 +50,7 @@ function parseInput( input ) {
     }
 
     currWord += char;
+    prevChar = char;
   }
 
   if ( currWord ) {
