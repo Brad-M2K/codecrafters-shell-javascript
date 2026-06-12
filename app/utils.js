@@ -14,7 +14,7 @@ function parseInput( input ) {
   for ( const char of input ) {
     const isSingleQuote = char === "'";
     const isDoubleQuote = char === '"';
-    const notInQuotes = !inSingleQuotes && !inDoubleQuotes;
+    const notInQuotes = !inSingleQuotes;
     const isSpace = char === " ";
     const isBackslash = char === "\\";
 
